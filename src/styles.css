@@ -2,3 +2,15 @@
 
 @import 'tailwindcss';
 @plugin "daisyui";
+
+@plugin "daisyui/theme" {
+    name: "safatheme";
+    default: true;
+
+    --color-primary: #24b5b0;
+}
+
+.btn {
+    box-shadow: none;
+    border: none;
+}
