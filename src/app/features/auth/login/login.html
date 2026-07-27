@@ -1,0 +1,68 @@
+<div class="flex flex-col justify-center items-center w-full h-full lg:max-w-[80%] mx-auto">
+    <h1 class="text-2xl text-primary font-black text-center">
+        سامانه کنترل و نظارت ناوگان شهرداری شیراز
+    </h1>
+    <p class="text-center text-[#767676]">
+        شهرداری شیراز
+    </p>
+
+    <form (submit)="onSubmit($event)" class="w-full flex flex-col gap-4 mt-20">
+        <div>
+            <div
+                class="flex items-center bg-[#f1f1f1] border border-[#d9d9d9] focus-within:border-primary hover:border-primary transition-all duration-300 ring-0 focus-within:ring-2 focus-within:ring-primary/40 rounded-lg h-10 px-3 py-1 gap-2">
+                <img src="/assets/icons/user.svg" class="size-4">
+                <input [formField]="loginForm.username" aria-label="نام کاربری" class="outline-0 w-full"
+                    placeholder="نام کاربری" />
+            </div>
+            @if (loginForm.username().touched()) {
+                @for (error of loginForm.username().errors(); track error) {
+                    <p class="text-sm text-red-500">{{ error.message }}</p>
+                }
+            }
+        </div>
+        <div>
+            <div
+                class="flex items-center bg-[#f1f1f1] border border-[#d9d9d9] focus-within:border-primary hover:border-primary transition-all duration-300 ring-0 focus-within:ring-2 focus-within:ring-primary/40 rounded-lg h-10 px-3 py-1 gap-2">
+                <img src="/assets/icons/lock.svg" class="size-4">
+                <input [formField]="loginForm.password" class="outline-0 w-full"
+                    [type]="showPassword() ? 'text' : 'password'" placeholder="گذرواژه" />
+                <button type="button" (click)="toggleShowPassword()">
+                    <svg [lucideIcon]="passwordEyeIcon()" class="text-primary size-5 shrink-0"></svg>
+                </button>
+            </div>
+            @if (loginForm.password().touched()) {
+                @for (error of loginForm.password().errors(); track error) {
+                    <p class="text-sm text-red-500">{{ error.message }}</p>
+                }
+            }
+        </div>
+        <div>
+            <div class="flex items-end gap-2">
+                <div
+                    class="flex items-center bg-[#f1f1f1] border border-[#d9d9d9] focus-within:border-primary hover:border-primary transition-all duration-300 ring-0 focus-within:ring-2 focus-within:ring-primary/40 rounded-lg h-10 px-3 py-1 gap-2 flex-1">
+                    <input [formField]="loginForm.captcha" class="outline-0 w-full" type="text"
+                        placeholder="کد امنیتی" />
+                </div>
+                <img src="/assets/images/captcha.png" class="h-12.5 w-[45%]" />
+            </div>
+            @if (loginForm.captcha().touched()) {
+                @for (error of loginForm.captcha().errors(); track error) {
+                    <p class="text-sm text-red-500">{{ error.message }}</p>
+                }
+            }
+        </div>
+        <div class="flex flex-col gap-0.5">
+            <button type="submit" class="btn btn-primary mt-8">
+                ورود 
+                @if (loading()){
+                    <app-loading-spinner />
+                }
+            </button>
+            @if (errorMessage()){
+                <div class="text-red-500 rounded-sm text-sm p-1">
+                    {{ errorMessage() }}
+               </div>
+            }
+        </div>
+    </form>
+</div>
