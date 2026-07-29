@@ -1,7 +1,9 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { isRouteActive } from '../../../../../../shared/utils/route.utils';
 import { NgClass } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
 
 export interface MenuChild {
     label: string;
@@ -22,13 +24,21 @@ export class SidebarMenuItemComponent {
 
     private router = inject(Router);
 
+    private currentUrl = toSignal(
+        this.router.events.pipe(
+            filter(event => event instanceof NavigationEnd),
+            map(() => this.router.url)
+        ),
+        { initialValue: this.router.url }
+    );
+
     hasActiveChild = computed(() =>
-        this.children()?.some(child => isRouteActive(child.route, this.router.url))
+        this.children()?.some(child => isRouteActive(child.route, this.currentUrl()))
     );
 
     isActive = computed(() => {
         const route = this.route();
-        return route ? isRouteActive(route, this.router.url) : false;
+        return route ? isRouteActive(route, this.currentUrl()) : false;
     });
 
     isOpen = computed(() => this.hasActiveChild());
