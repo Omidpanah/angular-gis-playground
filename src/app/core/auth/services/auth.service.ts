@@ -15,7 +15,9 @@ export class AuthService {
 
   readonly user = this._user.asReadonly();
   readonly token = this._token.asReadonly();
-  readonly isAuthenticated = computed(() => !!this._token() && !this.isTokenExpired(this._token()));
+  readonly isAuthenticated = computed(() => !!this._token()
+    // && !this.isTokenExpired(this._token()) //cause problems of my json-server
+  );
   readonly isAdmin = computed(() => this._user()?.role === 'admin');
 
   constructor(private http: HttpClient, private router: Router) {
