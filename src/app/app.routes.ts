@@ -1,20 +1,38 @@
 import { Routes } from '@angular/router';
 import { Login } from './features/auth/login/login';
 import { AuthLayout } from './core/layouts/auth-layout/auth-layout';
+import { Dashboard } from './features/dashboard/pages/dashboard/dashboard';
+import { DashboardLayout } from './core/layouts/dashboard-layout/dashboard-layout';
+import { authGuard } from './core/auth/guards/auth.guard';
+import { guestGuard } from './core/auth/guards/guest.guard';
 
 export const routes: Routes = [
     {
         path: '',
         redirectTo: 'login',
-        pathMatch: 'full'
+        pathMatch: 'full',
     },
     {
         path: '',
         component: AuthLayout,
+        canActivate: [guestGuard],
         children: [
             {
                 path: 'login',
-                component: Login
+                component: Login,
+                title: 'ورود'
+            }
+        ]
+    },
+    {
+        path: '',
+        component: DashboardLayout,
+        canActivate: [authGuard],
+        children: [
+            {
+                path: 'dashboard',
+                component: Dashboard,
+                title: 'داشبورد'
             }
         ]
     },
