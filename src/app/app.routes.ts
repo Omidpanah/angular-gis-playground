@@ -5,6 +5,8 @@ import { Dashboard } from './features/dashboard/pages/dashboard/dashboard';
 import { DashboardLayout } from './core/layouts/dashboard-layout/dashboard-layout';
 import { authGuard } from './core/auth/guards/auth.guard';
 import { guestGuard } from './core/auth/guards/guest.guard';
+import { Users } from './features/dashboard/pages/users/users';
+import { adminGuard } from './core/auth/guards/admin.guard';
 
 export const routes: Routes = [
     {
@@ -33,6 +35,13 @@ export const routes: Routes = [
                 path: 'dashboard',
                 component: Dashboard,
                 title: 'داشبورد'
+            },
+            {
+                path: 'users',
+                component: Users,
+                title: 'کاربران',
+                canActivate: [adminGuard]
+
             }
         ]
     },
