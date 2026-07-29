@@ -1,0 +1,31 @@
+@if(children().length > 0){
+<div class="collapse collapse-arrow">
+    <input type="checkbox" class="peer" [checked]="isOpen()" />
+    <div
+        class="flex items-center gap-2 collapse-title after:inset-e-4 py-3 px-4 text-sm text-gray-500 font-normal peer-checked:bg-primary peer-checked:text-white rounded-t-lg">
+        {{ label() }}
+    </div>
+    <ul class="collapse-content text-sm pt-1 px-1 space-y-1">
+        @for (child of children(); track child.route) {
+        <li class="py-2 ps-10 rounded-md hover:bg-primary/20 hover:border-e-3 border-primary hover:text-primary"
+            [ngClass]="{
+            'bg-primary/20 border-e-3 text-primary': isChildActive(child.route),
+            'bg-gray-100': !isChildActive(child.route)
+            }">
+            <a [routerLink]="child.route" class="block w-full h-full text-gray-600">
+                <span class="truncate">{{ child.label }}</span>
+            </a>
+        </li>
+        }
+    </ul>
+</div>
+} @else {
+<div class="py-2 ps-4 rounded-md hover:bg-primary/20 hover:border-e-3 border-primary hover:text-primary"
+    [ngClass]="{
+    'bg-primary/20 border-e-3 text-primary': isActive()
+    }">
+    <a [routerLink]="route()" class="block w-full h-full">
+        <span class="truncate">{{ label() }}</span>
+    </a>
+</div>
+}

@@ -1,0 +1,12 @@
+<div class="flex justify-between items-center bg-white h-14 shadow-md px-5 border-b border-b-gray-300">
+    <div class="flex items-center gap-3">
+        <button (click)="$event.stopPropagation(); sidebar.toggle()" class="cursor-pointer lg:bg-gray-200 p-1 rounded-md">
+            <svg lucidePanelRight class="hidden lg:block size-4"></svg>
+            <svg lucideMenu class="lg:hidden size-4"></svg>
+        </button>
+        <h1 class="text-primary text-lg font-bold">
+            {{ titleDisplay() }}
+        </h1>
+    </div>
+    <app-user-menu />
+</div>

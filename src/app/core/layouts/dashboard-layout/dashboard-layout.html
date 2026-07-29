@@ -1,0 +1,14 @@
+<div class="flex">
+    <div class="fixed inset-y-0 right-0 transition-transform duration-200 translate-x-100 lg:translate-x-0" 
+    [ngClass]="{
+        'translate-x-0! lg:translate-x-100!': sidebar.collapsed()
+        }">
+        <app-sidebar />
+    </div>
+    <div class="flex-1 transition-all duration-200 lg:ms-60" [class.!ms-0]="sidebar.collapsed()">
+        <app-header />
+        <div class="h-[calc(100svh-56px)]">
+            <router-outlet />
+        </div>
+    </div>
+</div>

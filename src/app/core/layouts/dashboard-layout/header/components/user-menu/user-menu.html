@@ -1,0 +1,19 @@
+<button class="cursor-pointer flex items-center gap-3 h-10 lg:bg-gray-200 px-3 rounded-md lg:border border-gray-400"
+    popovertarget="user" style="anchor-name:--anchor-1">
+    <div class="flex justify-center items-center rounded-full border border-gray-400 bg-white size-8">
+        <svg lucideUserRound class="size-5 stroke-[1.5px]"></svg>
+    </div>
+    <div class="hidden lg:flex items-center gap-2">
+        <span class="text-sm">
+            {{ fullName() }}
+        </span>
+        <svg lucideChevronDown class="size-4"></svg>
+    </div>
+</button>
+<ul class="dropdown menu w-52 rounded-box bg-base-100 shadow-sm border border-gray-400" popover id="user"
+    style="position-anchor:--anchor-1">
+    <li><a>مشاهده پروفایل</a></li>
+    <li class="text-red-500" (click)="logoutHandler()">
+        <a class="bg-red-500/20">خروج</a>
+    </li>
+</ul>
