@@ -1,0 +1,59 @@
+<nav class="flex flex-row-reverse items-center gap-2" aria-label="صفحه‌بندی">
+    @if (showLimitSelector()) {
+    <div class="dropdown dropdown-top dropdown-end">
+        <div #limitTrigger tabindex="0" role="button" [attr.aria-disabled]="disabled() || null" aria-haspopup="listbox"
+            aria-label="تعداد رکورد در هر صفحه"
+            class="flex items-center gap-1 text-primary text-xs bg-white rounded-md border border-primary px-2 py-0.5"
+            [class]="disabled() ? 'cursor-not-allowed opacity-40' : 'cursor-pointer'">
+            <span>{{ limit() }} / صفحه </span>
+            <svg lucideChevronDown class="size-4"></svg>
+        </div>
+        <ul tabindex="-1" role="listbox"
+            class="dropdown-content menu bg-base-100 rounded-box z-1 w-28 p-2 shadow-sm border border-gray-300">
+            @for (option of limitOptions(); track option) {
+            <li>
+                <a role="option" [attr.aria-selected]="option === limit()" (click)="selectLimit(option)"
+                    [class.text-primary]="option === limit()">
+                    {{ option }} / صفحه
+                </a>
+            </li>
+            }
+        </ul>
+    </div>
+    }
+
+    <button type="button" (click)="nextPage()" [disabled]="!hasNextPage() || disabled()" aria-label="صفحه بعد"
+        class="cursor-pointer flex items-center justify-center size-5 hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-inherit">
+        <svg lucideChevronLeft class="size-4"></svg>
+    </button>
+
+    <ul class="flex gap-2">
+        @for (item of visiblePages(); track $index) {
+        @if (item === ellipsis) {
+        <li class="flex justify-center items-center size-5 text-sm text-gray-400" aria-hidden="true">
+            {{ ellipsis }}
+        </li>
+        } @else {
+        <li>
+            <button type="button" (click)="goToPage(item)" [disabled]="disabled()"
+                [attr.aria-current]="item === page() ? 'page' : null" [attr.aria-label]="'صفحه ' + item"
+                class="cursor-pointer flex justify-center items-center size-5 text-sm rounded-sm disabled:cursor-not-allowed"
+                [class]="item === page() ? 'text-primary bg-white border border-primary' : 'hover:text-primary'">
+                {{ item }}
+            </button>
+        </li>
+        }
+        }
+    </ul>
+
+    <button type="button" (click)="prevPage()" [disabled]="!hasPrevPage() || disabled()" aria-label="صفحه قبل"
+        class="cursor-pointer flex items-center justify-center size-5 hover:text-primary disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-inherit">
+        <svg lucideChevronRight class="size-4"></svg>
+    </button>
+
+    @if (showSummary()) {
+    <span class="text-xs bg-white rounded-md border border-primary px-2 py-0.5">
+        {{ rangeStart() }} - {{ rangeEnd() }} از {{ total() }}
+    </span>
+    }
+</nav>
