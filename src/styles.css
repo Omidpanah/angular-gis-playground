@@ -40,6 +40,9 @@ body {
 }
 
 .btn {
-    box-shadow: none;
-    border: none;
+    @apply rounded-md  shadow-none font-normal;
+}
+
+.btn-primary {
+    @apply border-none;
 }
