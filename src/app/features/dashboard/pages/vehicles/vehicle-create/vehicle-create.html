@@ -1,0 +1,158 @@
+<div class="flex flex-col gap-4 p-6">
+    <div class="flex items-center gap-2">
+        <a routerLink="/vehicles" class="cursor-pointer" aria-label="بازگشت به لیست خودروها">
+            <svg lucideArrowRight class="size-5 text-gray-600"></svg>
+        </a>
+        <h1 class="text-lg font-bold text-gray-800">خودروی جدید</h1>
+    </div>
+
+    <form (submit)="onSubmit($event)" class="bg-white rounded-md border border-gray-200 p-4 flex flex-col gap-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm text-gray-700 mb-1" for="vehicleCode">کد خودرو</label>
+                <div
+                    class="flex items-center bg-[#f1f1f1] border border-[#d9d9d9] focus-within:border-primary hover:border-primary transition-all duration-300 ring-0 focus-within:ring-2 focus-within:ring-primary/40 rounded-lg h-10 px-3 py-1 gap-2">
+                    <input id="vehicleCode" [formField]="vehicleForm.vehicleCode" class="outline-0 w-full text-sm"
+                        type="text" placeholder="کد خودرو" />
+                </div>
+                @if (vehicleForm.vehicleCode().touched()) {
+                    @for (error of vehicleForm.vehicleCode().errors(); track error) {
+                        <p class="text-xs text-red-500 mt-1">{{ error.message }}</p>
+                    }
+                }
+            </div>
+
+            <div>
+                <label class="block text-sm text-gray-700 mb-1" for="plateNumber">شماره پلاک</label>
+                <div
+                    class="flex items-center bg-[#f1f1f1] border border-[#d9d9d9] focus-within:border-primary hover:border-primary transition-all duration-300 ring-0 focus-within:ring-2 focus-within:ring-primary/40 rounded-lg h-10 px-3 py-1 gap-2">
+                    <input id="plateNumber" [formField]="vehicleForm.plateNumber" class="outline-0 w-full text-sm"
+                        type="text" placeholder="شماره پلاک" />
+                </div>
+                @if (vehicleForm.plateNumber().touched()) {
+                    @for (error of vehicleForm.plateNumber().errors(); track error) {
+                        <p class="text-xs text-red-500 mt-1">{{ error.message }}</p>
+                    }
+                }
+            </div>
+
+            <div>
+                <label class="block text-sm text-gray-700 mb-1" for="organization">سازمان</label>
+                <div
+                    class="flex items-center bg-[#f1f1f1] border border-[#d9d9d9] focus-within:border-primary hover:border-primary transition-all duration-300 ring-0 focus-within:ring-2 focus-within:ring-primary/40 rounded-lg h-10 px-3 py-1 gap-2">
+                    <input id="organization" [formField]="vehicleForm.organization" class="outline-0 w-full text-sm"
+                        type="text" placeholder="نام سازمان" />
+                </div>
+                @if (vehicleForm.organization().touched()) {
+                    @for (error of vehicleForm.organization().errors(); track error) {
+                        <p class="text-xs text-red-500 mt-1">{{ error.message }}</p>
+                    }
+                }
+            </div>
+
+            <div>
+                <label class="block text-sm text-gray-700 mb-1" for="vehicleType">نوع خودرو</label>
+                <div
+                    class="flex items-center bg-[#f1f1f1] border border-[#d9d9d9] focus-within:border-primary hover:border-primary transition-all duration-300 ring-0 focus-within:ring-2 focus-within:ring-primary/40 rounded-lg h-10 px-3 py-1 gap-2">
+                    <input id="vehicleType" [formField]="vehicleForm.vehicleType" class="outline-0 w-full text-sm"
+                        type="text" placeholder="نوع خودرو" />
+                </div>
+                @if (vehicleForm.vehicleType().touched()) {
+                    @for (error of vehicleForm.vehicleType().errors(); track error) {
+                        <p class="text-xs text-red-500 mt-1">{{ error.message }}</p>
+                    }
+                }
+            </div>
+
+            <div>
+                <label class="block text-sm text-gray-700 mb-1" for="vehicleUsage">کاربری</label>
+                <div
+                    class="flex items-center bg-[#f1f1f1] border border-[#d9d9d9] focus-within:border-primary hover:border-primary transition-all duration-300 ring-0 focus-within:ring-2 focus-within:ring-primary/40 rounded-lg h-10 px-3 py-1 gap-2">
+                    <input id="vehicleUsage" [formField]="vehicleForm.vehicleUsage" class="outline-0 w-full text-sm"
+                        type="text" placeholder="کاربری خودرو" />
+                </div>
+                @if (vehicleForm.vehicleUsage().touched()) {
+                    @for (error of vehicleForm.vehicleUsage().errors(); track error) {
+                        <p class="text-xs text-red-500 mt-1">{{ error.message }}</p>
+                    }
+                }
+            </div>
+
+            <div>
+                <label class="block text-sm text-gray-700 mb-1" for="status">وضعیت</label>
+                <div
+                    class="flex items-center bg-[#f1f1f1] border border-[#d9d9d9] focus-within:border-primary hover:border-primary transition-all duration-300 ring-0 focus-within:ring-2 focus-within:ring-primary/40 rounded-lg h-10 px-3 py-1 gap-2">
+                    <select id="status" [formField]="vehicleForm.status" class="outline-0 w-full bg-transparent text-sm">
+                        @for (status of statuses; track status.value) {
+                            <option [value]="status.value">{{ status.label }}</option>
+                        }
+                    </select>
+                </div>
+                @if (vehicleForm.status().touched()) {
+                    @for (error of vehicleForm.status().errors(); track error) {
+                        <p class="text-xs text-red-500 mt-1">{{ error.message }}</p>
+                    }
+                }
+            </div>
+
+            <div>
+                <label class="block text-sm text-gray-700 mb-1" for="gpsSimNumber">شماره سیم‌کارت GPS (اختیاری)</label>
+                <div
+                    class="flex items-center bg-[#f1f1f1] border border-[#d9d9d9] focus-within:border-primary hover:border-primary transition-all duration-300 ring-0 focus-within:ring-2 focus-within:ring-primary/40 rounded-lg h-10 px-3 py-1 gap-2">
+                    <input id="gpsSimNumber" [formField]="vehicleForm.gpsSimNumber" class="outline-0 w-full text-sm"
+                        type="text" placeholder="شماره سیم‌کارت GPS" />
+                </div>
+            </div>
+
+            <div class="lg:col-span-2">
+                <p class="block text-sm text-gray-700 mb-2">موقعیت جغرافیایی</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-gray-600 mb-1" for="lat">عرض جغرافیایی (Latitude)</label>
+                        <div
+                            class="flex items-center bg-[#f1f1f1] border border-[#d9d9d9] focus-within:border-primary hover:border-primary transition-all duration-300 ring-0 focus-within:ring-2 focus-within:ring-primary/40 rounded-lg h-10 px-3 py-1 gap-2">
+                            <input id="lat" [formField]="vehicleForm.position.lat" class="outline-0 w-full text-sm"
+                                type="number" step="any" placeholder="35.6892" />
+                        </div>
+                        @if (vehicleForm.position.lat().touched()) {
+                            @for (error of vehicleForm.position.lat().errors(); track error) {
+                                <p class="text-xs text-red-500 mt-1">{{ error.message }}</p>
+                            }
+                        }
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-600 mb-1" for="lng">طول جغرافیایی (Longitude)</label>
+                        <div
+                            class="flex items-center bg-[#f1f1f1] border border-[#d9d9d9] focus-within:border-primary hover:border-primary transition-all duration-300 ring-0 focus-within:ring-2 focus-within:ring-primary/40 rounded-lg h-10 px-3 py-1 gap-2">
+                            <input id="lng" [formField]="vehicleForm.position.lng" class="outline-0 w-full text-sm"
+                                type="number" step="any" placeholder="51.3890" />
+                        </div>
+                        @if (vehicleForm.position.lng().touched()) {
+                            @for (error of vehicleForm.position.lng().errors(); track error) {
+                                <p class="text-xs text-red-500 mt-1">{{ error.message }}</p>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-0.5">
+            <div class="flex items-center gap-2">
+                <button type="submit" class="btn btn-primary" [disabled]="loading()">
+                    ذخیره
+                    @if (loading()) {
+                        <app-loading-spinner />
+                    }
+                </button>
+                <a routerLink="/vehicles" class="btn border border-gray-300 text-gray-700">انصراف</a>
+            </div>
+            @if (errorMessage()) {
+                <div class="text-red-500 rounded-sm text-sm p-1">
+                    {{ errorMessage() }}
+                </div>
+            }
+        </div>
+    </form>
+</div>
