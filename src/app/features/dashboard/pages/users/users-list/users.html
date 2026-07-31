@@ -129,7 +129,6 @@
     <app-pagination class="block mt-4" [page]="page()" [limit]="limit()" [total]="total()" [disabled]="loading()"
         (pageChange)="onPageChange($event)" (limitChange)="onLimitChange($event)" />
 
-    <!-- مودال تأیید حذف کاربر -->
     @if (userToDelete(); as user) {
     <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true"
         aria-labelledby="delete-user-title" (click)="cancelDelete()">
