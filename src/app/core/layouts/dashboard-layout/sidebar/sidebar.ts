@@ -38,6 +38,14 @@ export class Sidebar {
         { label: 'افزودن کاربر', route: '/users/create' },
       ],
     },
+    {
+      label: 'مدیریت خودروها',
+      roles: ['admin'],
+      children: [
+        { label: 'لیست خودروها', route: '/vehicles' },
+        { label: 'افزودن خودرو', route: '/vehicles/create' },
+      ],
+    },
   ];
 
   menuItems = computed(()=>{
