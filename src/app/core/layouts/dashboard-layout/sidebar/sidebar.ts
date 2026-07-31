@@ -35,7 +35,7 @@ export class Sidebar {
       roles: ['admin'],
       children: [
         { label: 'لیست کاربران', route: '/users' },
-        { label: 'افزودن کاربر', route: '/users/new' },
+        { label: 'افزودن کاربر', route: '/users/create' },
       ],
     },
   ];
