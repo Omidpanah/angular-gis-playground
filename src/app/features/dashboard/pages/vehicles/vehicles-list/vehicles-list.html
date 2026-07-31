@@ -1,0 +1,165 @@
+<div class="p-6">
+    <h2 class="text-lg font-bold">
+        خودروهای ناوگان
+    </h2>
+    <div class="flex flex-col-reverse lg:flex-row-reverse gap-2 mt-5 lg:mt-0">
+        <a routerLink="/vehicles/create" class="btn btn-primary">
+            <svg lucidePlus class="size-5"></svg>
+            خودروی جدید
+        </a>
+        <div class="flex items-center bg-white rounded-md border border-gray-300 h-10 lg:w-80">
+            <input type="search" placeholder="جستجو..." aria-label="جستجوی خودروها"
+                class="flex-1 outline-0 px-2 text-sm [&::-webkit-search-cancel-button]:hidden" [value]="searchTerm()"
+                (input)="onSearchInput($event)" />
+            @if (searchTerm()) {
+            <button type="button" class="cursor-pointer me-1" aria-label="پاک کردن جستجو" (click)="clearSearch()">
+                <svg lucideX class="size-4 text-gray-500"></svg>
+            </button>
+            }
+            <svg lucideSearch class="size-5 me-2"></svg>
+        </div>
+
+    </div>
+
+    <div class="mt-10 w-full max-w-full overflow-x-auto rounded-xl">
+        <table
+            class="w-full min-w-300 bg-white rounded-xl [&_td]:px-3 [&_td]:py-4 [&_td]:text-center [&_td]:text-sm [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap">
+            <thead>
+                <tr class="
+                    text-sm
+                    border-b border-gray-300
+                    [&>th]:py-3
+                    [&>th]:relative
+                    [&>th]:after:absolute
+                    [&>th]:after:inset-e-0
+                    [&>th]:after:h-5
+                    [&>th]:after:content-['']
+                    [&>th]:after:border-e
+                    [&>th]:after:border-gray-200
+                    [&>th:last-child]:after:hidden
+                ">
+                    <th>ردیف</th>
+                    <th>کد خودرو</th>
+                    <th>شماره پلاک</th>
+                    <th>سازمان</th>
+                    <th>نوع خودرو</th>
+                    <th>کاربری</th>
+                    <th>وضعیت</th>
+                    <th>آخرین به‌روزرسانی</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (loading()) {
+                <tr>
+                    <td colspan="9" class="[&_svg]:text-black!">
+
+                        <div class="flex justify-center gap-2">
+                            <app-loading-spinner />
+                            در حال بارگذاری...
+                        </div>
+                    </td>
+                </tr>
+                } @else if (vehicles().length === 0) {
+                <tr>
+                    <td colspan="9">خودرویی یافت نشد.</td>
+                </tr>
+                } @else {
+                @for (vehicle of vehicles(); track vehicle.id) {
+                <tr class="border border-gray-200">
+                    <td>
+                        {{ rangeStart() + $index }}
+                    </td>
+
+                    <td>
+                        {{ vehicle.vehicleCode }}
+                    </td>
+                    <td>
+                        {{ vehicle.plateNumber }}
+                    </td>
+                    <td>
+                        {{ vehicle.organization }}
+                    </td>
+                    <td>
+                        {{ vehicle.vehicleType }}
+                    </td>
+                    <td>
+                        {{ vehicle.vehicleUsage }}
+                    </td>
+                    <td>
+                        <span class="px-2 py-1 rounded-md text-xs" [class]="getStatusClass(vehicle.status)">
+                            {{ getStatusLabel(vehicle.status) }}
+                        </span>
+                    </td>
+                    <td>
+                        {{ vehicle.lastUpdate | persianDate: 'YYYY/MM/DD HH:mm' }}
+                    </td>
+                    <td>
+                        <div class="dropdown dropdown-center dropdown-right">
+                            <button class="cursor-pointer" [attr.popovertarget]="'edit-' + vehicle.id"
+                                [style.anchor-name]="'--anchor-' + vehicle.id">
+                                <svg lucideEllipsisVertical class="size-4 mx-auto"></svg>
+                            </button>
+
+                            <ul class="dropdown menu w-40 rounded-box bg-base-100 border border-gray-200 space-y-1"
+                                popover [id]="'edit-' + vehicle.id" [style.position-anchor]="'--anchor-' + vehicle.id">
+                                <li class="bg-gray-100 rounded-box">
+                                    <a [routerLink]="['/vehicles', vehicle.id, 'edit']"
+                                        class="cursor-pointer inline-flex" title="ویرایش">
+                                        <svg lucidePencil class="size-4"></svg>
+                                        ویرایش
+                                    </a>
+                                </li>
+                                <li class="bg-red-500/10 rounded-box">
+                                    <button type="button" class="cursor-pointer inline-flex text-red-500"
+                                        [attr.popovertarget]="'edit-' + vehicle.id" popovertargetaction="hide"
+                                        (click)="askDelete(vehicle)" title="حذف">
+                                        <svg lucideTrash class="size-4"></svg>
+                                        حذف
+                                    </button>
+                                </li>
+                            </ul>
+
+                        </div>
+                    </td>
+                </tr>
+                }
+                }
+            </tbody>
+        </table>
+    </div>
+    <app-pagination class="block mt-4" [page]="page()" [limit]="limit()" [total]="total()" [disabled]="loading()"
+        (pageChange)="onPageChange($event)" (limitChange)="onLimitChange($event)" />
+
+    @if (vehicleToDelete(); as vehicle) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true"
+        aria-labelledby="delete-vehicle-title" (click)="cancelDelete()">
+        <div class="bg-white rounded-xl w-full max-w-sm p-5 flex flex-col gap-4" (click)="$event.stopPropagation()">
+            <h3 id="delete-vehicle-title" class="font-bold text-gray-800">حذف خودرو</h3>
+            <p class="text-sm text-gray-600 leading-6">
+                آیا از حذف خودرو با کد «{{ vehicle.vehicleCode }}» و پلاک «{{ vehicle.plateNumber }}» مطمئن هستید؟
+                این عملیات قابل بازگشت نیست.
+            </p>
+
+            @if (deleteErrorMessage()) {
+            <p class="text-red-500 text-sm">{{ deleteErrorMessage() }}</p>
+            }
+
+            <div class="flex items-center gap-2">
+                <button type="button" class="btn bg-red-500 text-white border-0" [disabled]="deleting()"
+                    (click)="confirmDelete()">
+                    حذف
+                    @if (deleting()) {
+                    <app-loading-spinner />
+                    }
+                </button>
+                <button type="button" class="btn border border-gray-300 text-gray-700" [disabled]="deleting()"
+                    (click)="cancelDelete()">
+                    انصراف
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+
+</div>
