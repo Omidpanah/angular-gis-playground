@@ -146,6 +146,10 @@
                             }
                         </div>
                     </div>
+                    <div class="mt-5">
+                        <app-vehicle-location-picker [center]="mapCenter()"
+                            (selectedLocation)="onLocationSelected($event)" />
+                    </div>
                 </div>
             </div>
 

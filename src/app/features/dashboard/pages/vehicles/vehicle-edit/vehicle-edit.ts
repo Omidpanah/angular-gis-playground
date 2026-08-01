@@ -7,6 +7,8 @@ import { catchError, of, switchMap, tap } from 'rxjs';
 import { VehiclesService } from '../services/vehicles.service';
 import { UpdateVehicleRequest, Vehicle, VehicleStatus } from '../models/vehicles.models';
 import { LoadingSpinner } from '../../../../../shared/components/loading-spinner/loading-spinner';
+import { VehicleLocationPicker } from '../components/vehicle-location-picker/vehicle-location-picker';
+import { LocationPoint } from '../../../../../shared/components/location-picker/location-picker';
 
 interface VehicleEditFormModel {
   vehicleCode: string;
@@ -24,7 +26,7 @@ interface VehicleEditFormModel {
 
 @Component({
   selector: 'app-vehicle-edit',
-  imports: [FormField, RouterLink, LucideArrowRight, LoadingSpinner],
+  imports: [FormField, RouterLink, LucideArrowRight, LoadingSpinner, VehicleLocationPicker],
   templateUrl: './vehicle-edit.html',
 })
 export class VehicleEdit {
@@ -37,6 +39,11 @@ export class VehicleEdit {
   errorMessage = signal<string | null>(null);
   loadErrorMessage = signal<string | null>(null);
   vehicle = signal<Vehicle | null>(null);
+
+  selectedLocation = {
+    lat: 35.6892,
+    lng: 51.3890
+  }
 
   private readonly params = toSignal(this.route.paramMap, {
     initialValue: this.route.snapshot.paramMap,
@@ -58,8 +65,10 @@ export class VehicleEdit {
     vehicleUsage: '',
     status: 'active',
     gpsSimNumber: '',
-    position: { lat: 35.6892, lng: 51.3890 },
+    position: this.selectedLocation,
   });
+
+  mapCenter = computed<LocationPoint>(() => this.vehicleModel().position);
 
   vehicleForm = form(this.vehicleModel, (schemaPath) => {
     required(schemaPath.vehicleCode, { message: 'کد خودرو الزامی است!' });
@@ -71,6 +80,13 @@ export class VehicleEdit {
     required(schemaPath.position.lat, { message: 'عرض جغرافیایی الزامی است!' });
     required(schemaPath.position.lng, { message: 'طول جغرافیایی الزامی است!' });
   });
+
+  onLocationSelected(location: LocationPoint) {
+    this.vehicleModel.update(model => ({
+      ...model,
+      position: location,
+    }));
+  }
 
   constructor() {
     toObservable(this.vehicleId)
