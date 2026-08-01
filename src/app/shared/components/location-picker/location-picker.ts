@@ -4,7 +4,8 @@ import {
     ElementRef,
     ViewChild,
     output,
-    input
+    input,
+    effect
 } from '@angular/core';
 
 import * as L from 'leaflet';
@@ -35,6 +36,26 @@ export class LocationPicker implements AfterViewInit {
     locationChange = output<LocationPoint>();
 
     private map!: L.Map;
+
+    constructor() {
+        effect(() => {
+            const center = this.center();
+
+            if (!this.map) return;
+
+            const current = this.map.getCenter();
+
+            if (
+                Math.abs(current.lat - center.lat) < 1e-7 &&
+                Math.abs(current.lng - center.lng) < 1e-7
+            ) return;
+
+            this.map.setView(
+                [center.lat, center.lng],
+                this.map.getZoom()
+            );
+        });
+    }
 
     ngAfterViewInit() {
         const initial = this.center();
