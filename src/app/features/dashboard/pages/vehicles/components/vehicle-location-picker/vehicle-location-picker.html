@@ -1,0 +1,9 @@
+<div class="h-125 rounded-md overflow-hidden">
+    @defer {
+    <app-location-picker [center]="center()" (locationChange)="onLocationChange($event)" />
+    } @loading {
+    <p>
+        لطفا صبر کنید...
+    </p>
+    }
+</div>
