@@ -51,6 +51,11 @@ export interface VehiclesQueryParams {
   limit?: number;
 }
 
+export interface Organization {
+  id: number;
+  name: string;
+}
+
 export interface VehiclesListResult {
   vehicles: Vehicle[];
   total: number;
