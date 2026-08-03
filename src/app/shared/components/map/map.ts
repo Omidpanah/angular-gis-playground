@@ -63,6 +63,12 @@ export class LeafletMap implements AfterViewInit {
       'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
     ).addTo(this.map);
 
+    this.map.zoomControl.remove()
+
+    L.control.zoom({
+      position: 'bottomleft',
+    }).addTo(this.map)
+
     this.markerLayer.addTo(this.map);
 
     this.renderMarkers(this.markers());
