@@ -12,6 +12,7 @@ import { adminGuard } from './core/auth/guards/admin.guard';
 import { VehiclesList } from './features/dashboard/pages/vehicles/vehicles-list/vehicles-list';
 import { VehicleCreate } from './features/dashboard/pages/vehicles/vehicle-create/vehicle-create';
 import { VehicleEdit } from './features/dashboard/pages/vehicles/vehicle-edit/vehicle-edit';
+import { FleetTracking } from './features/dashboard/pages/fleet-tracking/fleet-tracking';
 
 export const routes: Routes = [
     {
@@ -40,6 +41,11 @@ export const routes: Routes = [
                 path: 'dashboard',
                 component: Dashboard,
                 title: 'داشبورد'
+            },
+            {
+                path: 'fleet',
+                component: FleetTracking,
+                title: 'ردیابی ناوگان'
             },
             {
                 path: 'users',
