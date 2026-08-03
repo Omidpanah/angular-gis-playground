@@ -1,0 +1,310 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin1",
+      "password": "$2b$10$D70YQt8qpnncLhyk8QcSNuMcy1ESNLoRzggB7gAqNftGxDVFjJep6",
+      "fullName": "علی محمدی",
+      "role": "admin",
+      "isActive": true,
+      "createdAt": "2026-01-10T08:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "username": "admin2",
+      "password": "$2b$10$I.Zjz14DUBoygjfAbybLQucXKFkzPl0ef9nQg1QuAwzFlbM1OIgxu",
+      "fullName": "سارا رضایی",
+      "role": "admin",
+      "isActive": true,
+      "createdAt": "2026-02-15T08:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "username": "expert1",
+      "password": "$2b$10$K1395rati9FMOibsGd1jxesJDepw4TLflq.JwP/mq/3lWSNJI8wzC",
+      "fullName": "زهرا احمدی",
+      "role": "expert",
+      "isActive": true,
+      "createdAt": "2026-03-01T08:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "username": "expert2",
+      "password": "$2b$10$H2DIM/StYMGxkmoF/H96DeJNC6hKS6RynsPayM9QMB/S82AIVU5NS",
+      "fullName": "حسین کریمی",
+      "role": "expert",
+      "isActive": false,
+      "createdAt": "2026-04-20T08:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "username": "expert2",
+      "password": "$2b$10$H2DIM/StYMGxkmoF/H96DeJNC6hKS6RynsPayM9QMB/S82AIVU5NS",
+      "fullName": "حسین کریمی",
+      "role": "expert",
+      "isActive": false,
+      "createdAt": "2026-04-20T08:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "username": "expert2",
+      "password": "$2b$10$H2DIM/StYMGxkmoF/H96DeJNC6hKS6RynsPayM9QMB/S82AIVU5NS",
+      "fullName": "حسین کریمی",
+      "role": "expert",
+      "isActive": false,
+      "createdAt": "2026-04-20T08:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "username": "expert2",
+      "password": "$2b$10$H2DIM/StYMGxkmoF/H96DeJNC6hKS6RynsPayM9QMB/S82AIVU5NS",
+      "fullName": "حسین کریمی",
+      "role": "expert",
+      "isActive": false,
+      "createdAt": "2026-04-20T08:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "username": "expert2",
+      "password": "$2b$10$H2DIM/StYMGxkmoF/H96DeJNC6hKS6RynsPayM9QMB/S82AIVU5NS",
+      "fullName": "حسین کریمی",
+      "role": "expert",
+      "isActive": false,
+      "createdAt": "2026-04-20T08:00:00.000Z"
+    },
+    {
+      "id": 11,
+      "username": "admin",
+      "password": "$2a$10$ZCFf4lalKUoFda8NA6GgNOYA99KMwgWYNkQGnvhIzrNSs09427vVu",
+      "fullName": "تست 2",
+      "role": "admin",
+      "isActive": true,
+      "createdAt": "2026-07-29T20:26:10.913Z"
+    },
+    {
+      "id": 12,
+      "username": "test",
+      "password": "$2a$10$P3rPQ/kJNhVBuzi/zVo/h.wZGnoHfcum.g.EldCWCpqVUvY1e64Cq",
+      "fullName": "تست",
+      "role": "expert",
+      "isActive": false,
+      "createdAt": "2026-07-31T12:45:31.809Z"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": 1,
+      "vehicleCode": "VH-1001",
+      "plateNumber": "12ب345-67",
+      "organization": "شهرداری تهران",
+      "vehicleType": "کامیون",
+      "vehicleUsage": "حمل زباله",
+      "status": "active",
+      "gpsSimNumber": "09121234567",
+      "position": {
+        "lat": 35.6909295114476,
+        "lng": 51.398613452911384
+      },
+      "lastUpdate": "2026-08-01T10:47:26.441Z"
+    },
+    {
+      "id": 2,
+      "vehicleCode": "VH-1002",
+      "plateNumber": "34ج112-89",
+      "organization": "شهرداری تهران",
+      "vehicleType": "ون",
+      "vehicleUsage": "خدمات اداری",
+      "status": "in_repair",
+      "gpsSimNumber": "09121234568",
+      "position": {
+        "lat": 35.72338144638327,
+        "lng": 51.316537857055664
+      },
+      "lastUpdate": "2026-08-01T10:47:47.751Z"
+    },
+    {
+      "id": 3,
+      "vehicleCode": "VH-2001",
+      "plateNumber": "22د550-11",
+      "organization": "سازمان آتش‌نشانی",
+      "vehicleType": "کامیون",
+      "vehicleUsage": "آتش‌نشانی",
+      "status": "active",
+      "gpsSimNumber": "09351234567",
+      "position": {
+        "lat": 35.7448,
+        "lng": 51.3753
+      },
+      "lastUpdate": "2026-07-27T08:10:00.000Z"
+    },
+    {
+      "id": 4,
+      "vehicleCode": "VH-2002",
+      "plateNumber": "18س990-22",
+      "organization": "سازمان آتش‌نشانی",
+      "vehicleType": "سواری",
+      "vehicleUsage": "خدمات اداری",
+      "status": "stopped",
+      "gpsSimNumber": "",
+      "position": {
+        "lat": 35.7008,
+        "lng": 51.4013
+      },
+      "lastUpdate": "2026-07-26T18:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "vehicleCode": "VH-3001",
+      "plateNumber": "45ع120-34",
+      "organization": "اورژانس تهران",
+      "vehicleType": "آمبولانس",
+      "vehicleUsage": "آمبولانس",
+      "status": "active",
+      "gpsSimNumber": "09191234567",
+      "position": {
+        "lat": 35.696,
+        "lng": 51.421
+      },
+      "lastUpdate": "2026-07-27T08:25:00.000Z"
+    },
+    {
+      "id": 6,
+      "vehicleCode": "VH-3002",
+      "plateNumber": "67ط301-90",
+      "organization": "اورژانس تهران",
+      "vehicleType": "آمبولانس",
+      "vehicleUsage": "آمبولانس",
+      "status": "inactive",
+      "gpsSimNumber": "09191234568",
+      "position": {
+        "lat": 35.6754,
+        "lng": 51.391
+      },
+      "lastUpdate": "2026-07-25T12:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "vehicleCode": "VH-4001",
+      "plateNumber": "88ق700-15",
+      "organization": "سازمان حمل و نقل",
+      "vehicleType": "اتوبوس",
+      "vehicleUsage": "حمل و نقل عمومی",
+      "status": "active",
+      "gpsSimNumber": "09301234567",
+      "position": {
+        "lat": 35.715,
+        "lng": 51.405
+      },
+      "lastUpdate": "2026-07-27T08:05:00.000Z"
+    },
+    {
+      "id": 8,
+      "vehicleCode": "VH-4002",
+      "plateNumber": "77ل440-63",
+      "organization": "سازمان حمل و نقل",
+      "vehicleType": "اتوبوس",
+      "vehicleUsage": "حمل و نقل عمومی",
+      "status": "in_repair",
+      "gpsSimNumber": "09301234568",
+      "position": {
+        "lat": 35.68,
+        "lng": 51.36
+      },
+      "lastUpdate": "2026-07-26T09:15:00.000Z"
+    }
+  ],
+  "organizations": [
+    {
+      "id": 1,
+      "name": "شهرداری تهران"
+    },
+    {
+      "id": 2,
+      "name": "سازمان آتش‌نشانی"
+    },
+    {
+      "id": 3,
+      "name": "اورژانس تهران"
+    },
+    {
+      "id": 4,
+      "name": "سازمان حمل و نقل"
+    }
+  ],
+  "vehicleTypes": [
+    {
+      "id": 1,
+      "name": "سواری"
+    },
+    {
+      "id": 2,
+      "name": "کامیون"
+    },
+    {
+      "id": 3,
+      "name": "اتوبوس"
+    },
+    {
+      "id": 4,
+      "name": "ون"
+    },
+    {
+      "id": 5,
+      "name": "موتورسیکلت"
+    },
+    {
+      "id": 6,
+      "name": "آمبولانس"
+    }
+  ],
+  "vehicleUsages": [
+    {
+      "id": 1,
+      "name": "حمل زباله"
+    },
+    {
+      "id": 2,
+      "name": "حمل و نقل عمومی"
+    },
+    {
+      "id": 3,
+      "name": "خدمات اداری"
+    },
+    {
+      "id": 4,
+      "name": "آتش‌نشانی"
+    },
+    {
+      "id": 5,
+      "name": "آمبولانس"
+    }
+  ],
+  "vehicleStatuses": [
+    {
+      "value": "active",
+      "label": "فعال"
+    },
+    {
+      "value": "inactive",
+      "label": "غیرفعال"
+    },
+    {
+      "value": "in_repair",
+      "label": "در تعمیر"
+    },
+    {
+      "value": "stopped",
+      "label": "متوقف"
+    }
+  ],
+  "roles": [
+    {
+      "value": "admin",
+      "label": "مدیر سامانه"
+    },
+    {
+      "value": "expert",
+      "label": "کارشناس"
+    }
+  ]
+}
